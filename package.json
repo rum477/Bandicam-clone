@@ -1,0 +1,16 @@
+{
+  "name": "bandicam-clone",
+  "version": "1.0.0",
+  "description": "Desktop screen and audio recorder",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging"
+  },
+  "keywords": ["screen-recorder", "audio-recorder", "electron"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}

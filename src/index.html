@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen Recorder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Screen Recorder</h1>
+
+    <div class="section">
+      <h2>1. Select Source</h2>
+      <button id="selectSourceBtn" class="btn btn-primary">Choose Screen/Window</button>
+      <div id="sourcePreview" class="hidden">
+        <p><strong>Selected:</strong> <span id="sourceName">None</span></p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Audio Settings</h2>
+      <label class="checkbox-label">
+        <input type="checkbox" id="systemAudioCheck" checked>
+        Capture System Audio
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="micAudioCheck">
+        Capture Microphone
+      </label>
+    </div>
+
+    <div class="section">
+      <h2>3. Recording Controls</h2>
+      <button id="startBtn" class="btn btn-success" disabled>Start Recording</button>
+      <button id="stopBtn" class="btn btn-danger" disabled>Stop Recording</button>
+
+      <div id="recordingStatus" class="hidden">
+        <div class="recording-indicator">
+          <span class="rec-dot"></span>
+          <span>Recording...</span>
+        </div>
+        <div class="timer">
+          <span id="timer">00:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Preview</h2>
+      <video id="preview" autoplay muted></video>
+    </div>
+
+    <div id="statusMessage" class="status-message hidden"></div>
+  </div>
+
+  <!-- Source Selection Modal -->
+  <div id="sourceModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Select Screen or Window</h2>
+      <div id="sourceList" class="source-list"></div>
+      <button id="cancelSourceBtn" class="btn btn-secondary">Cancel</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

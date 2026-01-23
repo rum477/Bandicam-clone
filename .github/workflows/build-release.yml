@@ -1,0 +1,126 @@
+name: Build and Release Desktop Recorder
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g., v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Build executable
+      run: |
+        pyinstaller --onefile --windowed --name=DesktopRecorder recorder.py
+
+    - name: Verify build
+      run: |
+        if (Test-Path "dist\DesktopRecorder.exe") {
+          Write-Host "Build successful!"
+          $size = (Get-Item "dist\DesktopRecorder.exe").Length / 1MB
+          Write-Host "Executable size: $([math]::Round($size, 2)) MB"
+        } else {
+          Write-Host "Build failed - executable not found"
+          exit 1
+        }
+
+    - name: Create release package
+      run: |
+        mkdir release
+        Copy-Item "dist\DesktopRecorder.exe" "release\"
+        Copy-Item "README.md" "release\"
+        Copy-Item "USAGE.md" "release\"
+        Copy-Item "LICENSE" "release\"
+        Compress-Archive -Path "release\*" -DestinationPath "DesktopRecorder-Windows.zip"
+
+    - name: Get version
+      id: get_version
+      shell: bash
+      run: |
+        if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+          echo "VERSION=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+        else
+          echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+        fi
+
+    - name: Create Release
+      id: create_release
+      uses: softprops/action-gh-release@v1
+      with:
+        tag_name: ${{ steps.get_version.outputs.VERSION }}
+        name: Desktop Recorder ${{ steps.get_version.outputs.VERSION }}
+        body: |
+          ## Desktop Screen Recorder - Windows Release
+
+          A lightweight desktop screen recorder that captures both video and system audio.
+
+          ### Features
+          - 🎥 Screen recording at 15/24/30/60 FPS
+          - 🔊 System audio capture (WASAPI loopback)
+          - 🎨 Clean, easy-to-use GUI
+          - ⏱️ Real-time recording timer
+          - 💾 MP4 output format
+          - 📁 Customizable output folder
+
+          ### Download and Run
+          1. Download `DesktopRecorder.exe` or `DesktopRecorder-Windows.zip`
+          2. Run `DesktopRecorder.exe` (no installation needed)
+          3. Click "Start Recording" to begin
+          4. Recordings saved to your Videos folder
+
+          ### System Requirements
+          - Windows 10 or later (64-bit)
+          - 4GB RAM minimum (8GB recommended)
+          - 500MB free disk space + space for recordings
+
+          ### Optional: FFmpeg
+          For best audio-video merging, install FFmpeg:
+          - Download from https://ffmpeg.org/download.html
+          - Add to Windows PATH
+          - See README.md for instructions
+
+          ### Documentation
+          - 📖 [User Guide](https://github.com/${{ github.repository }}/blob/${{ steps.get_version.outputs.VERSION }}/USAGE.md)
+          - 🔧 [Installation Guide](https://github.com/${{ github.repository }}/blob/${{ steps.get_version.outputs.VERSION }}/INSTALL.md)
+          - 📋 [README](https://github.com/${{ github.repository }}/blob/${{ steps.get_version.outputs.VERSION }}/README.md)
+
+          ### What's New
+          Initial release with core recording functionality.
+
+          ---
+
+          **Note**: Windows may show a security warning on first run. Click "More info" → "Run anyway". The application is safe and open source.
+        draft: false
+        prerelease: false
+        files: |
+          dist/DesktopRecorder.exe
+          DesktopRecorder-Windows.zip
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Upload executable artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: DesktopRecorder-exe
+        path: dist/DesktopRecorder.exe
+        retention-days: 30

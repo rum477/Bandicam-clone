@@ -1,6 +1,12 @@
 # Desktop Screen Recorder
 
+[![Build Release](https://github.com/rum477/Bandicam-clone/actions/workflows/build-release.yml/badge.svg)](https://github.com/rum477/Bandicam-clone/actions/workflows/build-release.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Platform](https://img.shields.io/badge/platform-Windows-blue.svg)](https://github.com/rum477/Bandicam-clone)
+
 A lightweight desktop screen recorder for Windows that captures both video and system audio, similar to Bandicam.
+
+**[📥 Download Latest Release](https://github.com/rum477/Bandicam-clone/releases/latest)**
 
 ## Features
 
@@ -23,11 +29,14 @@ A lightweight desktop screen recorder for Windows that captures both video and s
 
 ### Option 1: Download Pre-built Executable (Recommended)
 
-1. Download `DesktopRecorder.exe` from the releases section
-2. Double-click to run the application
-3. Click "Start Recording" to begin
-4. Click "Stop Recording" when done
-5. Find your recording in the Videos folder
+1. **[Download DesktopRecorder.exe](https://github.com/rum477/Bandicam-clone/releases/latest)** from the latest release
+2. **Run the application** - Double-click `DesktopRecorder.exe`
+   - Windows may show a security warning - click "More info" → "Run anyway"
+3. **Start recording** - Click the "Start Recording" button
+4. **Stop recording** - Click "Stop Recording" when done
+5. **Find your video** - Check your Videos folder (`C:\Users\YourName\Videos\`)
+
+**No installation or Python required!** The .exe is completely standalone.
 
 ### Option 2: Build from Source
 
